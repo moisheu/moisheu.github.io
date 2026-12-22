@@ -61,7 +61,7 @@
     .example span { display: block; margin-top: 0.1rem; font-size: 0.84rem; color: var(--ink-2); }
     .example time { white-space: nowrap; }
     .example:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; border-radius: 4px; }
-    .item.is-open > * { background: var(--flash); }
+    .item.is-open > td { background: var(--flash); }
 
     .detail {
       display: none;
@@ -96,6 +96,12 @@
         transform: rotate(45deg);
       }
       .is-open .example::after { top: 0.95rem; transform: rotate(225deg); }
+      .item:has(+ .more) { border-bottom: 0; }
+      .item > th { padding-bottom: 0.3rem; }
+      .item > td { border-radius: 6px; }
+      .more .example { padding-top: 0.6rem; }
+      .more .example::after { top: 1.1rem; }
+      .more.is-open .example::after { top: 1.35rem; }
       .detail { padding: 0.1rem 0.9rem 1.1rem 1.9rem; }
     }
 
@@ -125,7 +131,7 @@
       .map { padding-right: 0; }
       .detail { display: block; position: static; width: auto; border: 0; box-shadow: none; }
       .item { break-inside: avoid; }
-      .item.is-open > * { background: none; }
+      .item.is-open > td { background: none; }
     }
   </style>
 </head>
@@ -200,7 +206,7 @@
           </tr>
 
           <tr class="item">
-            <th scope="row">Making sense of complex data</th>
+            <th scope="row" rowspan="3">Making sense of complex data</th>
             <td>
               <button type="button" class="example" aria-expanded="false" aria-controls="d-hpxml">
                 <b>Building records turned into usable features</b>
@@ -212,6 +218,38 @@
                 <li><strong>What it resolved:</strong> It cut 7,697 variables to 295 informative features.</li>
                 <li><strong>Bigger project:</strong> Agile Electrification helps homeowners understand what electrifying their homes would mean for them.</li>
                 <li><strong>Requirement it meets:</strong> Understanding complex data, because I had to learn an unfamiliar industry standard before I could reduce it.</li>
+              </ul>
+            </td>
+          </tr>
+
+          <tr class="item more">
+            <td>
+              <button type="button" class="example" aria-expanded="false" aria-controls="d-pair">
+                <b>Symptom surveys matched with phone data</b>
+                <span>UC San Diego Design Lab, <time>Dec 2025 – present</time></span>
+              </button>
+              <ul class="detail" id="d-pair">
+                <li><strong>Problem:</strong> Predicting symptoms from phones meant joining two very different kinds of data, survey answers and sensor readings.</li>
+                <li><strong>What I did:</strong> I paired 35K+ symptom surveys with phone sensing data and built neural encoders that predict each symptom.</li>
+                <li><strong>What it resolved:</strong> Depression predictions could then be explained by specific symptoms instead of raw sensor values.</li>
+                <li><strong>Bigger project:</strong> It is the data work behind the lab's paper on interpretable mental health sensing.</li>
+                <li><strong>Requirement it meets:</strong> Understanding complex data, because surveys and sensor data had to line up before modeling could start.</li>
+              </ul>
+            </td>
+          </tr>
+
+          <tr class="item more">
+            <td>
+              <button type="button" class="example" aria-expanded="false" aria-controls="d-face">
+                <b>Player expressions turned into measurable signals</b>
+                <span>UC San Diego Design Lab, <time>Jun – Oct 2023</time></span>
+              </button>
+              <ul class="detail" id="d-face">
+                <li><strong>Problem:</strong> Few multiplayer games that use players' physical signals had been studied for their effect on social connection.</li>
+                <li><strong>What I did:</strong> I helped build the computer vision pipeline, using OpenCV and DLib, that estimates players' emotional state from their faces.</li>
+                <li><strong>What it resolved:</strong> In a study of 18 players, emoji displays raised reported empathy and engagement, while ring displays were less distracting.</li>
+                <li><strong>Bigger project:</strong> The results were reported in a UC San Diego master's thesis on affective gaming.</li>
+                <li><strong>Requirement it meets:</strong> Understanding complex data, because raw video had to become numbers the study could compare.</li>
               </ul>
             </td>
           </tr>
@@ -255,7 +293,7 @@
           </tr>
 
           <tr class="item">
-            <th scope="row">Proving a new system matches the old one</th>
+            <th scope="row" rowspan="2">Proving a new system matches the old one</th>
             <td>
               <button type="button" class="example" aria-expanded="false" aria-controls="d-match">
                 <b>Emulator checked against the original engine</b>
@@ -271,8 +309,24 @@
             </td>
           </tr>
 
+          <tr class="item more">
+            <td>
+              <button type="button" class="example" aria-expanded="false" aria-controls="d-baseline">
+                <b>Explainable model held to an existing baseline</b>
+                <span>UC San Diego Design Lab, <time>Dec 2025 – present</time></span>
+              </button>
+              <ul class="detail" id="d-baseline">
+                <li><strong>Problem:</strong> A more transparent model is hard to justify if it performs worse than the one it would replace.</li>
+                <li><strong>What I did:</strong> I built models that predict symptoms first and depression from those alone, then compared them with a black-box baseline.</li>
+                <li><strong>What it resolved:</strong> They matched the baseline while staying explainable.</li>
+                <li><strong>Bigger project:</strong> The comparison is part of a paper under review at IMWUT 2027.</li>
+                <li><strong>Requirement it meets:</strong> Migration validation, because the new approach had to match the existing one before its other benefits counted.</li>
+              </ul>
+            </td>
+          </tr>
+
           <tr class="item">
-            <th scope="row">Data validation and quality</th>
+            <th scope="row" rowspan="2">Data validation and quality</th>
             <td>
               <button type="button" class="example" aria-expanded="false" aria-controls="d-audit">
                 <b>Pipeline audit that fixed 9 critical issues</b>
@@ -287,13 +341,29 @@
               </ul>
             </td>
           </tr>
+
+          <tr class="item more">
+            <td>
+              <button type="button" class="example" aria-expanded="false" aria-controls="d-geo">
+                <b>Automated location checks for home data</b>
+                <span>Agile Electrification, UC San Diego, <time>Aug 2023 – Sep 2024</time></span>
+              </button>
+              <ul class="detail" id="d-geo">
+                <li><strong>Problem:</strong> Home energy use depends on local weather, so each home's location had to be right.</li>
+                <li><strong>What I did:</strong> I built geocoding and location verification tools in Python with the Google Maps API, Smarty, and GeoPy.</li>
+                <li><strong>What it resolved:</strong> The tools automated the location checks.</li>
+                <li><strong>Bigger project:</strong> They supported the team's machine learning model of home energy use.</li>
+                <li><strong>Requirement it meets:</strong> Data quality, because I verified records against outside services, which is also hands-on API integration.</li>
+              </ul>
+            </td>
+          </tr>
         </tbody>
 
         <tbody>
           <tr class="group"><th colspan="2" scope="rowgroup">Analysis, ownership, and communication</th></tr>
 
           <tr class="item">
-            <th scope="row">What-if and impact analysis</th>
+            <th scope="row" rowspan="3">What-if and impact analysis</th>
             <td>
               <button type="button" class="example" aria-expanded="false" aria-controls="d-whatif">
                 <b>Measuring what drives trust in self-driving cars</b>
@@ -309,8 +379,40 @@
             </td>
           </tr>
 
+          <tr class="item more">
+            <td>
+              <button type="button" class="example" aria-expanded="false" aria-controls="d-scen">
+                <b>Modeling millions of solar scenarios</b>
+                <span>Balto Energy, <time>Aug 2024 – Jun 2025</time></span>
+              </button>
+              <ul class="detail" id="d-scen">
+                <li><strong>Problem:</strong> A single estimate can't show how solar results change under different conditions.</li>
+                <li><strong>What I did:</strong> I built the pipelines that run solar scenarios at scale, with interpolation to fill gaps in the data.</li>
+                <li><strong>What it resolved:</strong> They covered millions of scenarios, including cases where data was sparse.</li>
+                <li><strong>Bigger project:</strong> The simulations supported Balto's solar modeling tools.</li>
+                <li><strong>Requirement it meets:</strong> What-if analysis, because each scenario asks how the result changes when the inputs do.</li>
+              </ul>
+            </td>
+          </tr>
+
+          <tr class="item more">
+            <td>
+              <button type="button" class="example" aria-expanded="false" aria-controls="d-flip">
+                <b>Finding the smallest change that flips a prediction</b>
+                <span>UC San Diego Design Lab, <time>Dec 2025 – present</time></span>
+              </button>
+              <ul class="detail" id="d-flip">
+                <li><strong>Problem:</strong> A health risk alert is more useful when clinicians can see what would change it.</li>
+                <li><strong>What I did:</strong> I measured how far a prediction's inputs had to shift before the result flipped.</li>
+                <li><strong>What it resolved:</strong> At the median, one symptom change was enough, while the baseline needed shifts in sleep, mobility, and phone-unlock features.</li>
+                <li><strong>Bigger project:</strong> It is part of the same mental health sensing paper, under review at IMWUT 2027.</li>
+                <li><strong>Requirement it meets:</strong> What-if analysis, because I tested which input changes alter an outcome and how large they need to be.</li>
+              </ul>
+            </td>
+          </tr>
+
           <tr class="item">
-            <th scope="row">Ownership and accountability</th>
+            <th scope="row" rowspan="2">Ownership and accountability</th>
             <td>
               <button type="button" class="example" aria-expanded="false" aria-controls="d-own">
                 <b>Correcting an algorithm before a demo</b>
@@ -322,6 +424,22 @@
                 <li><strong>What it resolved:</strong> The demo ran on correct data, and I now bring in domain experts early.</li>
                 <li><strong>Bigger project:</strong> The algorithm filled gaps in the energy data behind Balto's solar modeling.</li>
                 <li><strong>Requirement it meets:</strong> Accountability, because I chose a delay over showing numbers I knew were wrong.</li>
+              </ul>
+            </td>
+          </tr>
+
+          <tr class="item more">
+            <td>
+              <button type="button" class="example" aria-expanded="false" aria-controls="d-recruit">
+                <b>Recruiting for a 1,450-person study</b>
+                <span>UC San Diego Design Lab, <time>Mar 2023 – Sep 2024</time></span>
+              </button>
+              <ul class="detail" id="d-recruit">
+                <li><strong>Problem:</strong> A study of trust in self-driving cars needed responses from more than a thousand young adults.</li>
+                <li><strong>What I did:</strong> I was responsible for participant recruitment and automated it in Python.</li>
+                <li><strong>What it resolved:</strong> The study collected 1,450+ survey responses.</li>
+                <li><strong>Bigger project:</strong> Those responses became the dataset behind our CHI 2025 paper.</li>
+                <li><strong>Requirement it meets:</strong> Ownership, because the whole analysis depended on a step I was responsible for.</li>
               </ul>
             </td>
           </tr>
@@ -344,7 +462,7 @@
           </tr>
 
           <tr class="item">
-            <th scope="row">Leading a team</th>
+            <th scope="row" rowspan="2">Leading a team</th>
             <td>
               <button type="button" class="example" aria-expanded="false" aria-controls="d-team">
                 <b>Managing a 12-person mission concept team</b>
@@ -360,8 +478,24 @@
             </td>
           </tr>
 
+          <tr class="item more">
+            <td>
+              <button type="button" class="example" aria-expanded="false" aria-controls="d-hack">
+                <b>Coordinating a hackathon with 20+ high schools</b>
+                <span>UC San Diego ForEach, <time>Oct 2021 – Sep 2022</time></span>
+              </button>
+              <ul class="detail" id="d-hack">
+                <li><strong>Problem:</strong> Triton Hacks needed to reach high school students across San Diego County, especially at underserved schools.</li>
+                <li><strong>What I did:</strong> I led marketing and public relations and co-led logistics.</li>
+                <li><strong>What it resolved:</strong> We coordinated outreach to 20+ high schools.</li>
+                <li><strong>Bigger project:</strong> Triton Hacks is UC San Diego's hackathon for students who haven't started college.</li>
+                <li><strong>Requirement it meets:</strong> Collaborative delivery, because I coordinated schools, sponsors, and university offices around one event.</li>
+              </ul>
+            </td>
+          </tr>
+
           <tr class="item">
-            <th scope="row">Clear communication</th>
+            <th scope="row" rowspan="4">Clear communication</th>
             <td>
               <button type="button" class="example" aria-expanded="false" aria-controls="d-comm">
                 <b>Explaining why people leave clinical studies</b>
@@ -373,6 +507,54 @@
                 <li><strong>What it resolved:</strong> I found that some communities felt disconnected from the research and its opaque communication.</li>
                 <li><strong>Bigger project:</strong> The feedback came from All of Us, a research program of the National Institutes of Health.</li>
                 <li><strong>Requirement it meets:</strong> Communication, because I presented the findings in a technical report and at an internal symposium.</li>
+              </ul>
+            </td>
+          </tr>
+
+          <tr class="item more">
+            <td>
+              <button type="button" class="example" aria-expanded="false" aria-controls="d-attr">
+                <b>Presenting recommendations to university leaders</b>
+                <span>UC San Diego Design Lab internship, <time>Jun – Aug 2023</time></span>
+              </button>
+              <ul class="detail" id="d-attr">
+                <li><strong>Problem:</strong> Students were leaving research programs, and the reasons were buried in survey feedback.</li>
+                <li><strong>What I did:</strong> I ran sentiment analysis on the feedback using language processing methods and large language models.</li>
+                <li><strong>What it resolved:</strong> I identified factors behind the departures and recommended improvements to the programs.</li>
+                <li><strong>Bigger project:</strong> This was my data science internship in natural language processing at the Design Lab.</li>
+                <li><strong>Requirement it meets:</strong> Communication, because I presented the findings and recommendations to UC San Diego leadership.</li>
+              </ul>
+            </td>
+          </tr>
+
+          <tr class="item more">
+            <td>
+              <button type="button" class="example" aria-expanded="false" aria-controls="d-paper">
+                <b>Whitepaper for the energy industry</b>
+                <span>Agile Electrification, UC San Diego, <time>Aug 2023 – Sep 2024</time></span>
+              </button>
+              <ul class="detail" id="d-paper">
+                <li><strong>Problem:</strong> Our faster approach to energy modeling had to make sense to people in industry, not only researchers.</li>
+                <li><strong>What I did:</strong> I co-authored a whitepaper on using machine learning to stand in for physics-based energy models.</li>
+                <li><strong>What it resolved:</strong> The team released it along with open source models and code.</li>
+                <li><strong>Bigger project:</strong> It documents the same emulator that estimates 1M homes in about 7 seconds.</li>
+                <li><strong>Requirement it meets:</strong> Communication, because I helped explain a technical result to an industry audience.</li>
+              </ul>
+            </td>
+          </tr>
+
+          <tr class="item more">
+            <td>
+              <button type="button" class="example" aria-expanded="false" aria-controls="d-zen">
+                <b>Interactive prototype shown to Smithsonian curators</b>
+                <span>Kyoto University, <time>Oct 2023 – Feb 2024</time></span>
+              </button>
+              <ul class="detail" id="d-zen">
+                <li><strong>Problem:</strong> Zenetic Computing, an interactive project rooted in Zen storytelling, was being remastered.</li>
+                <li><strong>What I did:</strong> I built the remastered web prototype in JavaScript, using generative neural networks.</li>
+                <li><strong>What it resolved:</strong> It creates stories in response to how people arrange symbolic artwork.</li>
+                <li><strong>Bigger project:</strong> The work was with Professor Naoko Tosa on computing across cultures.</li>
+                <li><strong>Requirement it meets:</strong> Communication, because the prototype was demoed for museum curators rather than engineers.</li>
               </ul>
             </td>
           </tr>
