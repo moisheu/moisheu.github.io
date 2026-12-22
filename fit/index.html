@@ -65,12 +65,21 @@
 
     .detail {
       display: none;
-      list-style: disc;
-      margin: 0;
       font-size: 0.92rem;
       line-height: 1.55;
     }
+    .detail ul { list-style: disc; margin: 0; padding: 0 0 0 1rem; }
     .detail li + li { margin-top: 0.6rem; }
+    .links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.1rem 1.1rem;
+      margin: 0.8rem 0 0;
+      padding-left: 1rem;
+      font-weight: 500;
+    }
+    .links a { padding: 0.2rem 0; text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+    .links a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 2px; }
     .detail li::marker { color: var(--accent); }
     .detail strong { font-weight: 600; }
     .item.is-open .detail { display: block; }
@@ -102,7 +111,8 @@
       .more .example { padding-top: 0.6rem; }
       .more .example::after { top: 1.1rem; }
       .more.is-open .example::after { top: 1.35rem; }
-      .detail { padding: 0.1rem 0.9rem 1.1rem 1.9rem; }
+      .detail { padding: 0.1rem 0.9rem 1.1rem 0.9rem; }
+      .links a { padding: 0.55rem 0; }
     }
 
     /* Wide screens: the card sits beside the row, so it never covers the table. */
@@ -115,7 +125,7 @@
         right: 0;
         top: 0;
         width: var(--card);
-        padding: 1.1rem 1.25rem 1.15rem 2.1rem;
+        padding: 1.1rem 1.25rem 1.15rem 1.1rem;
         background: #fff;
         border: 1px solid #cbd8f5;
         border-radius: 8px;
@@ -161,13 +171,19 @@
                 <b>Solar simulation pipelines on AWS</b>
                 <span>Balto Energy, <time>Aug 2024 – Jun 2025</time></span>
               </button>
-              <ul class="detail" id="d-aws">
-                <li><strong>Problem:</strong> Modeling solar at scale meant coordinating millions of scenario simulations.</li>
-                <li><strong>What I did:</strong> I designed and rebuilt the data pipelines on AWS Lambda and Step Functions, with custom interpolation algorithms.</li>
-                <li><strong>What it resolved:</strong> The rebuilt pipelines could orchestrate millions of scenarios and fill gaps in sparse energy data.</li>
-                <li><strong>Bigger project:</strong> Balto is a cleantech startup that was preparing to deliver to its first customer.</li>
-                <li><strong>Requirement it meets:</strong> Cloud experience, because I built serverless AWS pipelines hands-on and ran them at scale.</li>
-              </ul>
+              <div class="detail" id="d-aws">
+                <ul>
+                  <li><strong>Problem:</strong> Modeling solar at scale meant coordinating millions of scenario simulations.</li>
+                  <li><strong>What I did:</strong> I designed and rebuilt the data pipelines on AWS Lambda and Step Functions, with custom interpolation algorithms.</li>
+                  <li><strong>What it resolved:</strong> The rebuilt pipelines could orchestrate millions of scenarios and fill gaps in sparse energy data.</li>
+                  <li><strong>Bigger project:</strong> Balto is a cleantech startup that was preparing to deliver to its first customer.</li>
+                  <li><strong>Requirement it meets:</strong> Cloud experience, because I built serverless AWS pipelines hands-on and ran them at scale.</li>
+                </ul>
+                <p class="links">
+                  <a href="https://www.baltoenergy.com/" target="_blank" rel="noopener noreferrer">Balto Energy</a>
+                  <a href="https://www.canarymedia.com/articles/electrification/new-startup-aims-to-bring-solar-led-electrification-to-california-homes" target="_blank" rel="noopener noreferrer">Article on Balto's software</a>
+                </p>
+              </div>
             </td>
           </tr>
 
@@ -178,13 +194,18 @@
                 <b>Snowflake infrastructure and Python ETL</b>
                 <span>Balto Energy, <time>Aug 2024 – Jun 2025</time></span>
               </button>
-              <ul class="detail" id="d-snowflake">
-                <li><strong>Problem:</strong> The weather and geospatial data behind the solar models came from separate outside APIs.</li>
-                <li><strong>What I did:</strong> I architected the Snowflake infrastructure and built production-grade ETL pipelines in Python.</li>
-                <li><strong>What it resolved:</strong> Those sources came together in one data platform that could scale.</li>
-                <li><strong>Bigger project:</strong> It was the data layer for Balto's solar simulation and modeling tools.</li>
-                <li><strong>Requirement it meets:</strong> Data architecture on a cloud platform, because I designed the storage and wrote the pipelines that fed it.</li>
-              </ul>
+              <div class="detail" id="d-snowflake">
+                <ul>
+                  <li><strong>Problem:</strong> The weather and geospatial data behind the solar models came from separate outside APIs.</li>
+                  <li><strong>What I did:</strong> I architected the Snowflake infrastructure and built production-grade ETL pipelines in Python.</li>
+                  <li><strong>What it resolved:</strong> Those sources came together in one data platform that could scale.</li>
+                  <li><strong>Bigger project:</strong> It was the data layer for Balto's solar simulation and modeling tools.</li>
+                  <li><strong>Requirement it meets:</strong> Data architecture on a cloud platform, because I designed the storage and wrote the pipelines that fed it.</li>
+                </ul>
+                <p class="links">
+                  <a href="https://www.baltoenergy.com/" target="_blank" rel="noopener noreferrer">Balto Energy</a>
+                </p>
+              </div>
             </td>
           </tr>
 
@@ -195,13 +216,15 @@
                 <b>One API for querying several databases</b>
                 <span>Fidelity Investments internship, <time>Jun – Aug 2024</time></span>
               </button>
-              <ul class="detail" id="d-sql">
-                <li><strong>Problem:</strong> Fraud investigation data was spread across separate database systems, including Snowflake and Denodo.</li>
-                <li><strong>What I did:</strong> I built a REST API and Python library that query across them, plus a Flask web app on top.</li>
-                <li><strong>What it resolved:</strong> It gave cross-system queries a single entry point.</li>
-                <li><strong>Bigger project:</strong> This was my data engineering internship on the Fraud Investigation Data Squad.</li>
-                <li><strong>Requirement it meets:</strong> SQL on multiple platforms, because the whole project was about reaching different databases through one interface.</li>
-              </ul>
+              <div class="detail" id="d-sql">
+                <ul>
+                  <li><strong>Problem:</strong> Fraud investigation data was spread across separate database systems, including Snowflake and Denodo.</li>
+                  <li><strong>What I did:</strong> I built a REST API and Python library that query across them, plus a Flask web app on top.</li>
+                  <li><strong>What it resolved:</strong> It gave cross-system queries a single entry point.</li>
+                  <li><strong>Bigger project:</strong> This was my data engineering internship on the Fraud Investigation Data Squad.</li>
+                  <li><strong>Requirement it meets:</strong> SQL on multiple platforms, because the whole project was about reaching different databases through one interface.</li>
+                </ul>
+              </div>
             </td>
           </tr>
 
@@ -212,13 +235,18 @@
                 <b>Building records turned into usable features</b>
                 <span>Agile Electrification, UC San Diego, <time>Aug 2023 – Sep 2024</time></span>
               </button>
-              <ul class="detail" id="d-hpxml">
-                <li><strong>Problem:</strong> Home energy records in the industry's HPXML format carried 7,697 raw variables.</li>
-                <li><strong>What I did:</strong> I helped build the preprocessing pipeline that converts them to numeric features, working in Python with Docker and MongoDB.</li>
-                <li><strong>What it resolved:</strong> It cut 7,697 variables to 295 informative features.</li>
-                <li><strong>Bigger project:</strong> Agile Electrification helps homeowners understand what electrifying their homes would mean for them.</li>
-                <li><strong>Requirement it meets:</strong> Understanding complex data, because I had to learn an unfamiliar industry standard before I could reduce it.</li>
-              </ul>
+              <div class="detail" id="d-hpxml">
+                <ul>
+                  <li><strong>Problem:</strong> Home energy records in the industry's HPXML format carried 7,697 raw variables.</li>
+                  <li><strong>What I did:</strong> I helped build the preprocessing pipeline that converts them to numeric features, working in Python with Docker and MongoDB.</li>
+                  <li><strong>What it resolved:</strong> It cut 7,697 variables to 295 informative features.</li>
+                  <li><strong>Bigger project:</strong> Agile Electrification helps homeowners understand what electrifying their homes would mean for them.</li>
+                  <li><strong>Requirement it meets:</strong> Understanding complex data, because I had to learn an unfamiliar industry standard before I could reduce it.</li>
+                </ul>
+                <p class="links">
+                  <a href="https://agileelectrification.org/" target="_blank" rel="noopener noreferrer">Agile Electrification project</a>
+                </p>
+              </div>
             </td>
           </tr>
 
@@ -228,13 +256,15 @@
                 <b>Symptom surveys matched with phone data</b>
                 <span>UC San Diego Design Lab, <time>Dec 2025 – present</time></span>
               </button>
-              <ul class="detail" id="d-pair">
-                <li><strong>Problem:</strong> Predicting symptoms from phones meant joining two very different kinds of data, survey answers and sensor readings.</li>
-                <li><strong>What I did:</strong> I paired 35K+ symptom surveys with phone sensing data and built neural encoders that predict each symptom.</li>
-                <li><strong>What it resolved:</strong> Depression predictions could then be explained by specific symptoms instead of raw sensor values.</li>
-                <li><strong>Bigger project:</strong> It is the data work behind the lab's paper on interpretable mental health sensing.</li>
-                <li><strong>Requirement it meets:</strong> Understanding complex data, because surveys and sensor data had to line up before modeling could start.</li>
-              </ul>
+              <div class="detail" id="d-pair">
+                <ul>
+                  <li><strong>Problem:</strong> Predicting symptoms from phones meant joining two very different kinds of data, survey answers and sensor readings.</li>
+                  <li><strong>What I did:</strong> I paired 35K+ symptom surveys with phone sensing data and built neural encoders that predict each symptom.</li>
+                  <li><strong>What it resolved:</strong> Depression predictions could then be explained by specific symptoms instead of raw sensor values.</li>
+                  <li><strong>Bigger project:</strong> It is the data work behind the lab's paper on interpretable mental health sensing.</li>
+                  <li><strong>Requirement it meets:</strong> Understanding complex data, because surveys and sensor data had to line up before modeling could start.</li>
+                </ul>
+              </div>
             </td>
           </tr>
 
@@ -244,13 +274,18 @@
                 <b>Player expressions turned into measurable signals</b>
                 <span>UC San Diego Design Lab, <time>Jun – Oct 2023</time></span>
               </button>
-              <ul class="detail" id="d-face">
-                <li><strong>Problem:</strong> Few multiplayer games that use players' physical signals had been studied for their effect on social connection.</li>
-                <li><strong>What I did:</strong> I helped build the computer vision pipeline, using OpenCV and DLib, that estimates players' emotional state from their faces.</li>
-                <li><strong>What it resolved:</strong> In a study of 18 players, emoji displays raised reported empathy and engagement, while ring displays were less distracting.</li>
-                <li><strong>Bigger project:</strong> The results were reported in a UC San Diego master's thesis on affective gaming.</li>
-                <li><strong>Requirement it meets:</strong> Understanding complex data, because raw video had to become numbers the study could compare.</li>
-              </ul>
+              <div class="detail" id="d-face">
+                <ul>
+                  <li><strong>Problem:</strong> Few multiplayer games that use players' physical signals had been studied for their effect on social connection.</li>
+                  <li><strong>What I did:</strong> I helped build the computer vision pipeline, using OpenCV and DLib, that estimates players' emotional state from their faces.</li>
+                  <li><strong>What it resolved:</strong> In a study of 18 players, emoji displays raised reported empathy and engagement, while ring displays were less distracting.</li>
+                  <li><strong>Bigger project:</strong> The results were reported in a UC San Diego master's thesis on affective gaming.</li>
+                  <li><strong>Requirement it meets:</strong> Understanding complex data, because raw video had to become numbers the study could compare.</li>
+                </ul>
+                <p class="links">
+                  <a href="https://escholarship.org/uc/item/2xv7w1zq" target="_blank" rel="noopener noreferrer">Master's thesis</a>
+                </p>
+              </div>
             </td>
           </tr>
         </tbody>
@@ -265,13 +300,18 @@
                 <b>Energy estimates for 1M homes in about 7 seconds</b>
                 <span>Agile Electrification, UC San Diego, <time>Aug 2023 – Sep 2024</time></span>
               </button>
-              <ul class="detail" id="d-perf">
-                <li><strong>Problem:</strong> The physics-based simulator handled fewer than 1,000 homes an hour, too slow for on-demand estimates.</li>
-                <li><strong>What I did:</strong> I helped build a machine learning emulator of it and benchmarked five models on data from 1M+ homes.</li>
-                <li><strong>What it resolved:</strong> The emulator estimates energy use for 1M homes in about 7 seconds.</li>
-                <li><strong>Bigger project:</strong> The team released the work with an industry whitepaper that I co-authored.</li>
-                <li><strong>Requirement it meets:</strong> Performance optimization, because the goal was to remove a speed bottleneck without losing accuracy.</li>
-              </ul>
+              <div class="detail" id="d-perf">
+                <ul>
+                  <li><strong>Problem:</strong> The physics-based simulator handled fewer than 1,000 homes an hour, too slow for on-demand estimates.</li>
+                  <li><strong>What I did:</strong> I helped build a machine learning emulator of it and benchmarked five models on data from 1M+ homes.</li>
+                  <li><strong>What it resolved:</strong> The emulator estimates energy use for 1M homes in about 7 seconds.</li>
+                  <li><strong>Bigger project:</strong> The team released the work with an industry whitepaper that I co-authored.</li>
+                  <li><strong>Requirement it meets:</strong> Performance optimization, because the goal was to remove a speed bottleneck without losing accuracy.</li>
+                </ul>
+                <p class="links">
+                  <a href="https://agileelectrification.org/" target="_blank" rel="noopener noreferrer">Agile Electrification project</a>
+                </p>
+              </div>
             </td>
           </tr>
 
@@ -282,13 +322,18 @@
                 <b>Autonomous lunar communication network</b>
                 <span>NavXCom, NASA contractor, <time>Apr 2024 – Jan 2025</time></span>
               </button>
-              <ul class="detail" id="d-lunar">
-                <li><strong>Problem:</strong> A lunar network has to route traffic without waiting for decisions from Earth.</li>
-                <li><strong>What I did:</strong> I developed its machine learning pipeline, reinforcement learning, and neural network architecture in Python, TensorFlow, and C++.</li>
-                <li><strong>What it resolved:</strong> The network makes routing decisions in real time without Earth-based control.</li>
-                <li><strong>Bigger project:</strong> We validated it in lunar regolith field tests with autonomous rovers at NASA Marshall Space Flight Center.</li>
-                <li><strong>Requirement it meets:</strong> Resilience and low latency, because the system had to keep deciding quickly with no one able to step in.</li>
-              </ul>
+              <div class="detail" id="d-lunar">
+                <ul>
+                  <li><strong>Problem:</strong> A lunar network has to route traffic without waiting for decisions from Earth.</li>
+                  <li><strong>What I did:</strong> I developed its machine learning pipeline, reinforcement learning, and neural network architecture in Python, TensorFlow, and C++.</li>
+                  <li><strong>What it resolved:</strong> The network makes routing decisions in real time without Earth-based control.</li>
+                  <li><strong>Bigger project:</strong> We validated it in lunar regolith field tests with autonomous rovers at NASA Marshall Space Flight Center.</li>
+                  <li><strong>Requirement it meets:</strong> Resilience and low latency, because the system had to keep deciding quickly with no one able to step in.</li>
+                </ul>
+                <p class="links">
+                  <a href="https://techport.nasa.gov/projects/146966" target="_blank" rel="noopener noreferrer">NASA TechPort project page</a>
+                </p>
+              </div>
             </td>
           </tr>
 
@@ -299,13 +344,18 @@
                 <b>Emulator checked against the original engine</b>
                 <span>Agile Electrification, UC San Diego, <time>Aug 2023 – Sep 2024</time></span>
               </button>
-              <ul class="detail" id="d-match">
-                <li><strong>Problem:</strong> A faster replacement is only useful if its answers agree with the system it stands in for.</li>
-                <li><strong>What I did:</strong> I ran model selection across five algorithms, using the physics engine's output as the reference.</li>
-                <li><strong>What it resolved:</strong> The final model tracked the engine closely, and we limited our claims where the input data had been estimated.</li>
-                <li><strong>Bigger project:</strong> It was the accuracy side of the same home energy emulator.</li>
-                <li><strong>Requirement it meets:</strong> Migration validation, because comparing new output with a trusted reference is the same basic check, here on a simulator.</li>
-              </ul>
+              <div class="detail" id="d-match">
+                <ul>
+                  <li><strong>Problem:</strong> A faster replacement is only useful if its answers agree with the system it stands in for.</li>
+                  <li><strong>What I did:</strong> I ran model selection across five algorithms, using the physics engine's output as the reference.</li>
+                  <li><strong>What it resolved:</strong> The final model tracked the engine closely, and we limited our claims where the input data had been estimated.</li>
+                  <li><strong>Bigger project:</strong> It was the accuracy side of the same home energy emulator.</li>
+                  <li><strong>Requirement it meets:</strong> Migration validation, because comparing new output with a trusted reference is the same basic check, here on a simulator.</li>
+                </ul>
+                <p class="links">
+                  <a href="https://agileelectrification.org/" target="_blank" rel="noopener noreferrer">Agile Electrification project</a>
+                </p>
+              </div>
             </td>
           </tr>
 
@@ -315,13 +365,15 @@
                 <b>Explainable model held to an existing baseline</b>
                 <span>UC San Diego Design Lab, <time>Dec 2025 – present</time></span>
               </button>
-              <ul class="detail" id="d-baseline">
-                <li><strong>Problem:</strong> A more transparent model is hard to justify if it performs worse than the one it would replace.</li>
-                <li><strong>What I did:</strong> I built models that predict symptoms first and depression from those alone, then compared them with a black-box baseline.</li>
-                <li><strong>What it resolved:</strong> They matched the baseline while staying explainable.</li>
-                <li><strong>Bigger project:</strong> The comparison is part of a paper under review at IMWUT 2027.</li>
-                <li><strong>Requirement it meets:</strong> Migration validation, because the new approach had to match the existing one before its other benefits counted.</li>
-              </ul>
+              <div class="detail" id="d-baseline">
+                <ul>
+                  <li><strong>Problem:</strong> A more transparent model is hard to justify if it performs worse than the one it would replace.</li>
+                  <li><strong>What I did:</strong> I built models that predict symptoms first and depression from those alone, then compared them with a black-box baseline.</li>
+                  <li><strong>What it resolved:</strong> They matched the baseline while staying explainable.</li>
+                  <li><strong>Bigger project:</strong> The comparison is part of a paper under review at IMWUT 2027.</li>
+                  <li><strong>Requirement it meets:</strong> Migration validation, because the new approach had to match the existing one before its other benefits counted.</li>
+                </ul>
+              </div>
             </td>
           </tr>
 
@@ -332,13 +384,18 @@
                 <b>Pipeline audit that fixed 9 critical issues</b>
                 <span>UC San Diego Design Lab, <time>Dec 2025 – Jun 2026</time></span>
               </button>
-              <ul class="detail" id="d-audit">
-                <li><strong>Problem:</strong> Healthcare providers rarely get concrete feedback on how they communicate, and any model of it needs data you can trust.</li>
-                <li><strong>What I did:</strong> I engineered 255 facial features from 108 clinical interactions and audited the full pipeline.</li>
-                <li><strong>What it resolved:</strong> The audit fixed 9 critical issues, including data leakage and label contamination.</li>
-                <li><strong>Bigger project:</strong> The work was part of UnBIASED, an NIH-funded project on patient and provider communication.</li>
-                <li><strong>Requirement it meets:</strong> Data quality, because I traced errors to their source instead of trusting a good score.</li>
-              </ul>
+              <div class="detail" id="d-audit">
+                <ul>
+                  <li><strong>Problem:</strong> Healthcare providers rarely get concrete feedback on how they communicate, and any model of it needs data you can trust.</li>
+                  <li><strong>What I did:</strong> I engineered 255 facial features from 108 clinical interactions and audited the full pipeline.</li>
+                  <li><strong>What it resolved:</strong> The audit fixed 9 critical issues, including data leakage and label contamination.</li>
+                  <li><strong>Bigger project:</strong> The work was part of UnBIASED, an NIH-funded project on patient and provider communication.</li>
+                  <li><strong>Requirement it meets:</strong> Data quality, because I traced errors to their source instead of trusting a good score.</li>
+                </ul>
+                <p class="links">
+                  <a href="https://hxi.ucsd.edu/project/unbiased/" target="_blank" rel="noopener noreferrer">UnBIASED project</a>
+                </p>
+              </div>
             </td>
           </tr>
 
@@ -348,13 +405,18 @@
                 <b>Automated location checks for home data</b>
                 <span>Agile Electrification, UC San Diego, <time>Aug 2023 – Sep 2024</time></span>
               </button>
-              <ul class="detail" id="d-geo">
-                <li><strong>Problem:</strong> Home energy use depends on local weather, so each home's location had to be right.</li>
-                <li><strong>What I did:</strong> I built geocoding and location verification tools in Python with the Google Maps API, Smarty, and GeoPy.</li>
-                <li><strong>What it resolved:</strong> The tools automated the location checks.</li>
-                <li><strong>Bigger project:</strong> They supported the team's machine learning model of home energy use.</li>
-                <li><strong>Requirement it meets:</strong> Data quality, because I verified records against outside services, which is also hands-on API integration.</li>
-              </ul>
+              <div class="detail" id="d-geo">
+                <ul>
+                  <li><strong>Problem:</strong> Home energy use depends on local weather, so each home's location had to be right.</li>
+                  <li><strong>What I did:</strong> I built geocoding and location verification tools in Python with the Google Maps API, Smarty, and GeoPy.</li>
+                  <li><strong>What it resolved:</strong> The tools automated the location checks.</li>
+                  <li><strong>Bigger project:</strong> They supported the team's machine learning model of home energy use.</li>
+                  <li><strong>Requirement it meets:</strong> Data quality, because I verified records against outside services, which is also hands-on API integration.</li>
+                </ul>
+                <p class="links">
+                  <a href="https://agileelectrification.org/" target="_blank" rel="noopener noreferrer">Agile Electrification project</a>
+                </p>
+              </div>
             </td>
           </tr>
         </tbody>
@@ -369,13 +431,20 @@
                 <b>Measuring what drives trust in self-driving cars</b>
                 <span>UC San Diego Design Lab, <time>Mar 2023 – Sep 2024</time></span>
               </button>
-              <ul class="detail" id="d-whatif">
-                <li><strong>Problem:</strong> Low trust holds back autonomous vehicles, and it was unclear what drives it.</li>
-                <li><strong>What I did:</strong> I trained 7 models on 1,450+ survey responses, then retrained without the top risk and benefit factors.</li>
-                <li><strong>What it resolved:</strong> Balanced accuracy fell from 86% to 74%, which showed how much those factors matter.</li>
-                <li><strong>Bigger project:</strong> The study was published at CHI 2025, a leading conference on human-computer interaction.</li>
-                <li><strong>Requirement it meets:</strong> What-if analysis, because I removed one part of a system and measured what changed.</li>
-              </ul>
+              <div class="detail" id="d-whatif">
+                <ul>
+                  <li><strong>Problem:</strong> Low trust holds back autonomous vehicles, and it was unclear what drives it.</li>
+                  <li><strong>What I did:</strong> I trained 7 models on 1,450+ survey responses, then retrained without the top risk and benefit factors.</li>
+                  <li><strong>What it resolved:</strong> Balanced accuracy fell from 86% to 74%, which showed how much those factors matter.</li>
+                  <li><strong>Bigger project:</strong> The study was published at CHI 2025, a leading conference on human-computer interaction.</li>
+                  <li><strong>Requirement it meets:</strong> What-if analysis, because I removed one part of a system and measured what changed.</li>
+                </ul>
+                <p class="links">
+                  <a href="https://arxiv.org/abs/2409.08980" target="_blank" rel="noopener noreferrer">Paper on arXiv</a>
+                  <a href="https://doi.org/10.1145/3706598.3713188" target="_blank" rel="noopener noreferrer">CHI 2025 publication</a>
+                  <a href="https://github.com/moisheu/ROB-EDA" target="_blank" rel="noopener noreferrer">Code on GitHub</a>
+                </p>
+              </div>
             </td>
           </tr>
 
@@ -385,13 +454,19 @@
                 <b>Modeling millions of solar scenarios</b>
                 <span>Balto Energy, <time>Aug 2024 – Jun 2025</time></span>
               </button>
-              <ul class="detail" id="d-scen">
-                <li><strong>Problem:</strong> A single estimate can't show how solar results change under different conditions.</li>
-                <li><strong>What I did:</strong> I built the pipelines that run solar scenarios at scale, with interpolation to fill gaps in the data.</li>
-                <li><strong>What it resolved:</strong> They covered millions of scenarios, including cases where data was sparse.</li>
-                <li><strong>Bigger project:</strong> The simulations supported Balto's solar modeling tools.</li>
-                <li><strong>Requirement it meets:</strong> What-if analysis, because each scenario asks how the result changes when the inputs do.</li>
-              </ul>
+              <div class="detail" id="d-scen">
+                <ul>
+                  <li><strong>Problem:</strong> A single estimate can't show how solar results change under different conditions.</li>
+                  <li><strong>What I did:</strong> I built the pipelines that run solar scenarios at scale, with interpolation to fill gaps in the data.</li>
+                  <li><strong>What it resolved:</strong> They covered millions of scenarios, including cases where data was sparse.</li>
+                  <li><strong>Bigger project:</strong> The simulations supported Balto's solar modeling tools.</li>
+                  <li><strong>Requirement it meets:</strong> What-if analysis, because each scenario asks how the result changes when the inputs do.</li>
+                </ul>
+                <p class="links">
+                  <a href="https://www.baltoenergy.com/" target="_blank" rel="noopener noreferrer">Balto Energy</a>
+                  <a href="https://www.canarymedia.com/articles/electrification/new-startup-aims-to-bring-solar-led-electrification-to-california-homes" target="_blank" rel="noopener noreferrer">Article on Balto's software</a>
+                </p>
+              </div>
             </td>
           </tr>
 
@@ -401,13 +476,15 @@
                 <b>Finding the smallest change that flips a prediction</b>
                 <span>UC San Diego Design Lab, <time>Dec 2025 – present</time></span>
               </button>
-              <ul class="detail" id="d-flip">
-                <li><strong>Problem:</strong> A health risk alert is more useful when clinicians can see what would change it.</li>
-                <li><strong>What I did:</strong> I measured how far a prediction's inputs had to shift before the result flipped.</li>
-                <li><strong>What it resolved:</strong> At the median, one symptom change was enough, while the baseline needed shifts in sleep, mobility, and phone-unlock features.</li>
-                <li><strong>Bigger project:</strong> It is part of the same mental health sensing paper, under review at IMWUT 2027.</li>
-                <li><strong>Requirement it meets:</strong> What-if analysis, because I tested which input changes alter an outcome and how large they need to be.</li>
-              </ul>
+              <div class="detail" id="d-flip">
+                <ul>
+                  <li><strong>Problem:</strong> A health risk alert is more useful when clinicians can see what would change it.</li>
+                  <li><strong>What I did:</strong> I measured how far a prediction's inputs had to shift before the result flipped.</li>
+                  <li><strong>What it resolved:</strong> At the median, one symptom change was enough, while the baseline needed shifts in sleep, mobility, and phone-unlock features.</li>
+                  <li><strong>Bigger project:</strong> It is part of the same mental health sensing paper, under review at IMWUT 2027.</li>
+                  <li><strong>Requirement it meets:</strong> What-if analysis, because I tested which input changes alter an outcome and how large they need to be.</li>
+                </ul>
+              </div>
             </td>
           </tr>
 
@@ -418,13 +495,15 @@
                 <b>Correcting an algorithm before a demo</b>
                 <span>Balto Energy, <time>Aug 2024 – Jun 2025</time></span>
               </button>
-              <ul class="detail" id="d-own">
-                <li><strong>Problem:</strong> An interpolation algorithm I wrote matched the equations but gave the wrong curve for one type of solar panel.</li>
-                <li><strong>What I did:</strong> When our CEO spotted it before a demo, I escalated to delay the call, then patched and validated the algorithm.</li>
-                <li><strong>What it resolved:</strong> The demo ran on correct data, and I now bring in domain experts early.</li>
-                <li><strong>Bigger project:</strong> The algorithm filled gaps in the energy data behind Balto's solar modeling.</li>
-                <li><strong>Requirement it meets:</strong> Accountability, because I chose a delay over showing numbers I knew were wrong.</li>
-              </ul>
+              <div class="detail" id="d-own">
+                <ul>
+                  <li><strong>Problem:</strong> An interpolation algorithm I wrote matched the equations but gave the wrong curve for one type of solar panel.</li>
+                  <li><strong>What I did:</strong> When our CEO spotted it before a demo, I escalated to delay the call, then patched and validated the algorithm.</li>
+                  <li><strong>What it resolved:</strong> The demo ran on correct data, and I now bring in domain experts early.</li>
+                  <li><strong>Bigger project:</strong> The algorithm filled gaps in the energy data behind Balto's solar modeling.</li>
+                  <li><strong>Requirement it meets:</strong> Accountability, because I chose a delay over showing numbers I knew were wrong.</li>
+                </ul>
+              </div>
             </td>
           </tr>
 
@@ -434,13 +513,19 @@
                 <b>Recruiting for a 1,450-person study</b>
                 <span>UC San Diego Design Lab, <time>Mar 2023 – Sep 2024</time></span>
               </button>
-              <ul class="detail" id="d-recruit">
-                <li><strong>Problem:</strong> A study of trust in self-driving cars needed responses from more than a thousand young adults.</li>
-                <li><strong>What I did:</strong> I was responsible for participant recruitment and automated it in Python.</li>
-                <li><strong>What it resolved:</strong> The study collected 1,450+ survey responses.</li>
-                <li><strong>Bigger project:</strong> Those responses became the dataset behind our CHI 2025 paper.</li>
-                <li><strong>Requirement it meets:</strong> Ownership, because the whole analysis depended on a step I was responsible for.</li>
-              </ul>
+              <div class="detail" id="d-recruit">
+                <ul>
+                  <li><strong>Problem:</strong> A study of trust in self-driving cars needed responses from more than a thousand young adults.</li>
+                  <li><strong>What I did:</strong> I was responsible for participant recruitment and automated it in Python.</li>
+                  <li><strong>What it resolved:</strong> The study collected 1,450+ survey responses.</li>
+                  <li><strong>Bigger project:</strong> Those responses became the dataset behind our CHI 2025 paper.</li>
+                  <li><strong>Requirement it meets:</strong> Ownership, because the whole analysis depended on a step I was responsible for.</li>
+                </ul>
+                <p class="links">
+                  <a href="https://arxiv.org/abs/2409.08980" target="_blank" rel="noopener noreferrer">Paper on arXiv</a>
+                  <a href="https://doi.org/10.1145/3706598.3713188" target="_blank" rel="noopener noreferrer">CHI 2025 publication</a>
+                </p>
+              </div>
             </td>
           </tr>
 
@@ -451,13 +536,15 @@
                 <b>Leading the build of interpretable health models</b>
                 <span>UC San Diego Design Lab, <time>Dec 2025 – present</time></span>
               </button>
-              <ul class="detail" id="d-lead">
-                <li><strong>Problem:</strong> Phone-based depression screening gives clinicians a risk alert but not the symptom behind it.</li>
-                <li><strong>What I did:</strong> I led the technical execution, pairing 35K+ symptom surveys with phone data and building the models.</li>
-                <li><strong>What it resolved:</strong> The models matched a black-box baseline while showing which symptom drove each prediction.</li>
-                <li><strong>Bigger project:</strong> The paper, which I co-authored, is under review at IMWUT 2027.</li>
-                <li><strong>Requirement it meets:</strong> Technical leadership, because I owned the work from raw data to results.</li>
-              </ul>
+              <div class="detail" id="d-lead">
+                <ul>
+                  <li><strong>Problem:</strong> Phone-based depression screening gives clinicians a risk alert but not the symptom behind it.</li>
+                  <li><strong>What I did:</strong> I led the technical execution, pairing 35K+ symptom surveys with phone data and building the models.</li>
+                  <li><strong>What it resolved:</strong> The models matched a black-box baseline while showing which symptom drove each prediction.</li>
+                  <li><strong>Bigger project:</strong> The paper, which I co-authored, is under review at IMWUT 2027.</li>
+                  <li><strong>Requirement it meets:</strong> Technical leadership, because I owned the work from raw data to results.</li>
+                </ul>
+              </div>
             </td>
           </tr>
 
@@ -468,13 +555,18 @@
                 <b>Managing a 12-person mission concept team</b>
                 <span>NASA L'SPACE Mission Concept Academy, 2023</span>
               </button>
-              <ul class="detail" id="d-team">
-                <li><strong>Problem:</strong> A mission concept has to meet strict schedule and customer constraints from start to finish.</li>
-                <li><strong>What I did:</strong> As student project manager, I led a team of 12 and managed its operations and deliverables.</li>
-                <li><strong>What it resolved:</strong> We took the concept through a full simulated mission lifecycle.</li>
-                <li><strong>Bigger project:</strong> L'SPACE is a NASA program that trains students in project management, risk, and systems engineering.</li>
-                <li><strong>Requirement it meets:</strong> Collaborative delivery, because I kept a remote team on schedule against fixed requirements.</li>
-              </ul>
+              <div class="detail" id="d-team">
+                <ul>
+                  <li><strong>Problem:</strong> A mission concept has to meet strict schedule and customer constraints from start to finish.</li>
+                  <li><strong>What I did:</strong> As student project manager, I led a team of 12 and managed its operations and deliverables.</li>
+                  <li><strong>What it resolved:</strong> We took the concept through a full simulated mission lifecycle.</li>
+                  <li><strong>Bigger project:</strong> L'SPACE is a NASA program that trains students in project management, risk, and systems engineering.</li>
+                  <li><strong>Requirement it meets:</strong> Collaborative delivery, because I kept a remote team on schedule against fixed requirements.</li>
+                </ul>
+                <p class="links">
+                  <a href="https://www.lspace.asu.edu/mission-concept-academy" target="_blank" rel="noopener noreferrer">L'SPACE program</a>
+                </p>
+              </div>
             </td>
           </tr>
 
@@ -484,13 +576,18 @@
                 <b>Coordinating a hackathon with 20+ high schools</b>
                 <span>UC San Diego ForEach, <time>Oct 2021 – Sep 2022</time></span>
               </button>
-              <ul class="detail" id="d-hack">
-                <li><strong>Problem:</strong> Triton Hacks needed to reach high school students across San Diego County, especially at underserved schools.</li>
-                <li><strong>What I did:</strong> I led marketing and public relations and co-led logistics.</li>
-                <li><strong>What it resolved:</strong> We coordinated outreach to 20+ high schools.</li>
-                <li><strong>Bigger project:</strong> Triton Hacks is UC San Diego's hackathon for students who haven't started college.</li>
-                <li><strong>Requirement it meets:</strong> Collaborative delivery, because I coordinated schools, sponsors, and university offices around one event.</li>
-              </ul>
+              <div class="detail" id="d-hack">
+                <ul>
+                  <li><strong>Problem:</strong> Triton Hacks needed to reach high school students across San Diego County, especially at underserved schools.</li>
+                  <li><strong>What I did:</strong> I led marketing and public relations and co-led logistics.</li>
+                  <li><strong>What it resolved:</strong> We coordinated outreach to 20+ high schools.</li>
+                  <li><strong>Bigger project:</strong> Triton Hacks is UC San Diego's hackathon for students who haven't started college.</li>
+                  <li><strong>Requirement it meets:</strong> Collaborative delivery, because I coordinated schools, sponsors, and university offices around one event.</li>
+                </ul>
+                <p class="links">
+                  <a href="https://www.tritonhacks.org/" target="_blank" rel="noopener noreferrer">Triton Hacks</a>
+                </p>
+              </div>
             </td>
           </tr>
 
@@ -501,13 +598,18 @@
                 <b>Explaining why people leave clinical studies</b>
                 <span>Scripps Research Translational Institute, <time>Jun – Sep 2022</time></span>
               </button>
-              <ul class="detail" id="d-comm">
-                <li><strong>Problem:</strong> Researchers needed to know why people were dropping out of clinical studies.</li>
-                <li><strong>What I did:</strong> I built language processing and sentiment analysis pipelines over participants' written feedback.</li>
-                <li><strong>What it resolved:</strong> I found that some communities felt disconnected from the research and its opaque communication.</li>
-                <li><strong>Bigger project:</strong> The feedback came from All of Us, a research program of the National Institutes of Health.</li>
-                <li><strong>Requirement it meets:</strong> Communication, because I presented the findings in a technical report and at an internal symposium.</li>
-              </ul>
+              <div class="detail" id="d-comm">
+                <ul>
+                  <li><strong>Problem:</strong> Researchers needed to know why people were dropping out of clinical studies.</li>
+                  <li><strong>What I did:</strong> I built language processing and sentiment analysis pipelines over participants' written feedback.</li>
+                  <li><strong>What it resolved:</strong> I found that some communities felt disconnected from the research and its opaque communication.</li>
+                  <li><strong>Bigger project:</strong> The feedback came from All of Us, a research program of the National Institutes of Health.</li>
+                  <li><strong>Requirement it meets:</strong> Communication, because I presented the findings in a technical report and at an internal symposium.</li>
+                </ul>
+                <p class="links">
+                  <a href="https://www.nih.gov/allofus" target="_blank" rel="noopener noreferrer">All of Us Research Program</a>
+                </p>
+              </div>
             </td>
           </tr>
 
@@ -517,13 +619,15 @@
                 <b>Presenting recommendations to university leaders</b>
                 <span>UC San Diego Design Lab internship, <time>Jun – Aug 2023</time></span>
               </button>
-              <ul class="detail" id="d-attr">
-                <li><strong>Problem:</strong> Students were leaving research programs, and the reasons were buried in survey feedback.</li>
-                <li><strong>What I did:</strong> I ran sentiment analysis on the feedback using language processing methods and large language models.</li>
-                <li><strong>What it resolved:</strong> I identified factors behind the departures and recommended improvements to the programs.</li>
-                <li><strong>Bigger project:</strong> This was my data science internship in natural language processing at the Design Lab.</li>
-                <li><strong>Requirement it meets:</strong> Communication, because I presented the findings and recommendations to UC San Diego leadership.</li>
-              </ul>
+              <div class="detail" id="d-attr">
+                <ul>
+                  <li><strong>Problem:</strong> Students were leaving research programs, and the reasons were buried in survey feedback.</li>
+                  <li><strong>What I did:</strong> I ran sentiment analysis on the feedback using language processing methods and large language models.</li>
+                  <li><strong>What it resolved:</strong> I identified factors behind the departures and recommended improvements to the programs.</li>
+                  <li><strong>Bigger project:</strong> This was my data science internship in natural language processing at the Design Lab.</li>
+                  <li><strong>Requirement it meets:</strong> Communication, because I presented the findings and recommendations to UC San Diego leadership.</li>
+                </ul>
+              </div>
             </td>
           </tr>
 
@@ -533,13 +637,18 @@
                 <b>Whitepaper for the energy industry</b>
                 <span>Agile Electrification, UC San Diego, <time>Aug 2023 – Sep 2024</time></span>
               </button>
-              <ul class="detail" id="d-paper">
-                <li><strong>Problem:</strong> Our faster approach to energy modeling had to make sense to people in industry, not only researchers.</li>
-                <li><strong>What I did:</strong> I co-authored a whitepaper on using machine learning to stand in for physics-based energy models.</li>
-                <li><strong>What it resolved:</strong> The team released it along with open source models and code.</li>
-                <li><strong>Bigger project:</strong> It documents the same emulator that estimates 1M homes in about 7 seconds.</li>
-                <li><strong>Requirement it meets:</strong> Communication, because I helped explain a technical result to an industry audience.</li>
-              </ul>
+              <div class="detail" id="d-paper">
+                <ul>
+                  <li><strong>Problem:</strong> Our faster approach to energy modeling had to make sense to people in industry, not only researchers.</li>
+                  <li><strong>What I did:</strong> I co-authored a whitepaper on using machine learning to stand in for physics-based energy models.</li>
+                  <li><strong>What it resolved:</strong> The team released it along with open source models and code.</li>
+                  <li><strong>Bigger project:</strong> It documents the same emulator that estimates 1M homes in about 7 seconds.</li>
+                  <li><strong>Requirement it meets:</strong> Communication, because I helped explain a technical result to an industry audience.</li>
+                </ul>
+                <p class="links">
+                  <a href="https://agileelectrification.org/" target="_blank" rel="noopener noreferrer">Agile Electrification project</a>
+                </p>
+              </div>
             </td>
           </tr>
 
@@ -549,13 +658,18 @@
                 <b>Interactive prototype shown to Smithsonian curators</b>
                 <span>Kyoto University, <time>Oct 2023 – Feb 2024</time></span>
               </button>
-              <ul class="detail" id="d-zen">
-                <li><strong>Problem:</strong> Zenetic Computing, an interactive project rooted in Zen storytelling, was being remastered.</li>
-                <li><strong>What I did:</strong> I built the remastered web prototype in JavaScript, using generative neural networks.</li>
-                <li><strong>What it resolved:</strong> It creates stories in response to how people arrange symbolic artwork.</li>
-                <li><strong>Bigger project:</strong> The work was with Professor Naoko Tosa on computing across cultures.</li>
-                <li><strong>Requirement it meets:</strong> Communication, because the prototype was demoed for museum curators rather than engineers.</li>
-              </ul>
+              <div class="detail" id="d-zen">
+                <ul>
+                  <li><strong>Problem:</strong> Zenetic Computing, an interactive project rooted in Zen storytelling, was being remastered.</li>
+                  <li><strong>What I did:</strong> I built the remastered web prototype in JavaScript, using generative neural networks.</li>
+                  <li><strong>What it resolved:</strong> It creates stories in response to how people arrange symbolic artwork.</li>
+                  <li><strong>Bigger project:</strong> The work was with Professor Naoko Tosa on computing across cultures.</li>
+                  <li><strong>Requirement it meets:</strong> Communication, because the prototype was demoed for museum curators rather than engineers.</li>
+                </ul>
+                <p class="links">
+                  <a href="https://naokotosa.co.jp/zenetic-computer-2/" target="_blank" rel="noopener noreferrer">Original ZENetic Computer</a>
+                </p>
+              </div>
             </td>
           </tr>
         </tbody>
@@ -572,9 +686,11 @@
       const rows = [...map.querySelectorAll(".item")];
       const wide = window.matchMedia("(min-width: 900px)");
       const EDGE = 16;   // px kept clear above and below the card
-      const DELAY = 70;  // ms, so crossing a row on the way to the card doesn't switch it
+      const DELAY = 70;  // ms before a hovered row opens
+      const AIMING = 320; // ms allowed per row while the pointer is heading for the card
       let open = null;
       let timer = 0;
+      const trail = [];  // last few pointer positions
 
       const button = (row) => row.querySelector(".example");
       const detail = (row) => row.querySelector(".detail");
@@ -607,11 +723,26 @@
         place(row);
       }
 
+      // True when the pointer's path, extended, runs into the open card.
+      function headingForCard(e) {
+        if (!open || !trail.length) return false;
+        const from = trail[0];
+        const dx = e.clientX - from.x;
+        if (dx < 3) return false;
+        const card = detail(open).getBoundingClientRect();
+        const y = from.y + ((e.clientY - from.y) / dx) * (card.left - from.x);
+        return y > card.top - 30 && y < card.bottom + 30;
+      }
+      map.addEventListener("mousemove", (e) => {
+        trail.push({ x: e.clientX, y: e.clientY });
+        if (trail.length > 5) trail.shift();
+      });
+
       rows.forEach((row) => {
-        row.addEventListener("mouseenter", () => {
+        row.addEventListener("mouseenter", (e) => {
           if (!wide.matches) return;
           clearTimeout(timer);
-          timer = setTimeout(show, DELAY, row);
+          timer = setTimeout(show, headingForCard(e) ? AIMING : DELAY, row);
         });
         row.addEventListener("mouseleave", () => clearTimeout(timer));
         // The card belongs to its row, so entering it keeps that row open.
@@ -625,7 +756,9 @@
       // Wide layout always shows one card; narrow starts with everything closed.
       function layout() { hide(); if (wide.matches) show(rows[0]); }
       wide.addEventListener("change", layout);
-      window.addEventListener("resize", () => { if (open) place(open); });
+      const keepInView = () => { if (open) place(open); };
+      window.addEventListener("resize", keepInView);
+      window.addEventListener("scroll", keepInView, { passive: true });
       document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !wide.matches) hide(); });
       layout();
     })();
