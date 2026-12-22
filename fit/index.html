@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <title>Experience by requirement · Emi A. Lee</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css?v=20261105b">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='30' cy='35' r='12' fill='%231c5cab'/><circle cx='70' cy='60' r='9' fill='%23199e70'/><circle cx='45' cy='78' r='7' fill='%23c98500'/><line x1='30' y1='35' x2='70' y2='60' stroke='%23888' stroke-width='3'/><line x1='70' y1='60' x2='45' y2='78' stroke='%23888' stroke-width='3'/></svg>">
+  <style>
+    /* This page has no sidebar, so undo the room the main site leaves for one. */
+    body.fit:not(.graph-mode) { padding-left: 0; }
+
+    .fit main {
+      max-width: 72rem;
+      margin: 0 auto;
+      padding: 2.5rem clamp(1.25rem, 5vw, 3rem) 4rem;
+    }
+    .fit .who { margin: 0 0 0.35rem; color: var(--ink-2); font-size: 0.92rem; }
+    .fit h1 { margin: 0 0 0.5rem; }
+    .fit .intro { max-width: 40rem; margin: 0 0 1.75rem; color: var(--ink-2); }
+    .fit .for-wide { display: none; }
+
+    .map { position: relative; }
+    .map table { width: 100%; border-collapse: collapse; text-align: left; }
+    .map thead th {
+      padding: 0 0.75rem 0.5rem;
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--ink-2);
+      border-bottom: 1px solid var(--hairline);
+    }
+    .map .group th {
+      padding: 1.6rem 0.75rem 0.45rem;
+      font-size: 1.02rem;
+      font-weight: 500;
+      color: var(--heading);
+      border-bottom: 1px solid var(--hairline);
+    }
+    .item > * { vertical-align: top; border-bottom: 1px solid var(--hairline); }
+    .item > th { width: 38%; padding: 0.8rem 0.75rem; font-size: 0.92rem; font-weight: 500; }
+    .item > td { padding: 0; }
+
+    .example {
+      display: block;
+      width: 100%;
+      min-height: 2.75rem;
+      padding: 0.8rem 0.75rem;
+      font: inherit;
+      text-align: left;
+      color: inherit;
+      background: none;
+      border: 0;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .example b { display: block; font-size: 0.95rem; font-weight: 500; color: var(--accent); line-height: 1.4; }
+    .example span { display: block; margin-top: 0.1rem; font-size: 0.84rem; color: var(--ink-2); }
+    .example:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; border-radius: 4px; }
+    .item.is-open > * { background: var(--flash); }
+
+    .detail {
+      display: none;
+      list-style: disc;
+      margin: 0;
+      font-size: 0.92rem;
+      line-height: 1.55;
+    }
+    .detail li + li { margin-top: 0.6rem; }
+    .detail li::marker { color: var(--accent); }
+    .detail strong { font-weight: 600; }
+    .item.is-open .detail { display: block; }
+
+    /* Narrow screens: requirement above example, details open in place. */
+    @media (max-width: 899.98px) {
+      .map thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+      .map table, .map tbody, .map tr, .map th, .map td { display: block; width: auto; }
+      .map .group th { padding-left: 0; }
+      .item { border-bottom: 1px solid var(--hairline); }
+      .item > * { border-bottom: 0; }
+      .item > th { width: auto; padding: 0.8rem 0.75rem 0; color: var(--ink-2); font-size: 0.85rem; }
+      .example { position: relative; padding: 0.2rem 2.5rem 0.8rem 0.75rem; }
+      .example::after {
+        content: "";
+        position: absolute;
+        right: 1rem;
+        top: 0.7rem;
+        width: 0.5rem;
+        height: 0.5rem;
+        border: solid var(--accent);
+        border-width: 0 2px 2px 0;
+        transform: rotate(45deg);
+      }
+      .is-open .example::after { top: 0.95rem; transform: rotate(225deg); }
+      .detail { padding: 0.1rem 0.9rem 1.1rem 1.9rem; }
+    }
+
+    /* Wide screens: the card sits beside the row, so it never covers the table. */
+    @media (min-width: 900px) {
+      .fit .for-wide { display: inline; }
+      .fit .for-narrow { display: none; }
+      .map { --card: clamp(21rem, 36vw, 27rem); padding-right: calc(var(--card) + 1.5rem); }
+      .detail {
+        position: absolute;
+        right: 0;
+        top: 0;
+        width: var(--card);
+        padding: 1.1rem 1.25rem 1.15rem 2.1rem;
+        background: #fff;
+        border: 1px solid #cbd8f5;
+        border-radius: 8px;
+        box-shadow: 0 6px 22px rgba(61, 108, 217, 0.13);
+      }
+    }
+    @media (min-width: 900px) and (prefers-reduced-motion: no-preference) {
+      .item.is-open .detail { animation: card-in 130ms ease-out; }
+      @keyframes card-in { from { opacity: 0; } to { opacity: 1; } }
+    }
+
+    @media print {
+      .map { padding-right: 0; }
+      .detail { display: block; position: static; width: auto; border: 0; box-shadow: none; }
+      .item { break-inside: avoid; }
+      .item.is-open > * { background: none; }
+    }
+  </style>
+</head>
+<body class="fit">
+  <main>
+    <p class="who">Emi A. Lee</p>
+    <h1>Experience by requirement</h1>
+    <p class="intro">
+      How my past work lines up with a data engineering role.
+      <span class="for-wide">Hover over an example to see the details.</span>
+      <span class="for-narrow">Tap an example to see the details.</span>
+    </p>
+
+    <div class="map" id="map">
+      <table>
+        <thead>
+          <tr><th scope="col">Requirement</th><th scope="col">Example</th></tr>
+        </thead>
+
+        <tbody>
+          <tr class="group"><th colspan="2" scope="rowgroup">Cloud and data platforms</th></tr>
+
+          <tr class="item">
+            <th scope="row">AWS services and cloud pipelines</th>
+            <td>
+              <button type="button" class="example" aria-expanded="false" aria-controls="d-aws">
+                <b>Solar simulation pipelines on AWS</b>
+                <span>Balto Energy, Aug&nbsp;2024&nbsp;–&nbsp;Jun&nbsp;2025</span>
+              </button>
+              <ul class="detail" id="d-aws">
+                <li><strong>Problem:</strong> Modeling solar at scale meant coordinating millions of scenario simulations.</li>
+                <li><strong>What I did:</strong> I designed and rebuilt the data pipelines on AWS Lambda and Step Functions, with custom interpolation algorithms.</li>
+                <li><strong>What it resolved:</strong> The rebuilt pipelines could orchestrate millions of scenarios and fill gaps in sparse energy data.</li>
+                <li><strong>Bigger project:</strong> Balto is a cleantech startup that was preparing to deliver to its first customer.</li>
+                <li><strong>Requirement it meets:</strong> Cloud experience, because I built serverless AWS pipelines hands-on and ran them at scale.</li>
+              </ul>
+            </td>
+          </tr>
+
+          <tr class="item">
+            <th scope="row">Cloud data platforms and architecture</th>
+            <td>
+              <button type="button" class="example" aria-expanded="false" aria-controls="d-snowflake">
+                <b>Snowflake infrastructure and Python ETL</b>
+                <span>Balto Energy, Aug&nbsp;2024&nbsp;–&nbsp;Jun&nbsp;2025</span>
+              </button>
+              <ul class="detail" id="d-snowflake">
+                <li><strong>Problem:</strong> The weather and geospatial data behind the solar models came from separate outside APIs.</li>
+                <li><strong>What I did:</strong> I architected the Snowflake infrastructure and built production-grade ETL pipelines in Python.</li>
+                <li><strong>What it resolved:</strong> Those sources came together in one data platform that could scale.</li>
+                <li><strong>Bigger project:</strong> It was the data layer for Balto's solar simulation and modeling tools.</li>
+                <li><strong>Requirement it meets:</strong> Data architecture on a cloud platform, because I designed the storage and wrote the pipelines that fed it.</li>
+              </ul>
+            </td>
+          </tr>
+
+          <tr class="item">
+            <th scope="row">SQL across multiple databases</th>
+            <td>
+              <button type="button" class="example" aria-expanded="false" aria-controls="d-sql">
+                <b>One API for querying several databases</b>
+                <span>Fidelity Investments internship, Jun&nbsp;–&nbsp;Aug&nbsp;2024</span>
+              </button>
+              <ul class="detail" id="d-sql">
+                <li><strong>Problem:</strong> Fraud investigation data was spread across separate database systems, including Snowflake and Denodo.</li>
+                <li><strong>What I did:</strong> I built a REST API and Python library that query across them, plus a Flask web app on top.</li>
+                <li><strong>What it resolved:</strong> It gave cross-system queries a single entry point.</li>
+                <li><strong>Bigger project:</strong> This was my data engineering internship on the Fraud Investigation Data Squad.</li>
+                <li><strong>Requirement it meets:</strong> SQL on multiple platforms, because the whole project was about reaching different databases through one interface.</li>
+              </ul>
+            </td>
+          </tr>
+
+          <tr class="item">
+            <th scope="row">Making sense of complex data</th>
+            <td>
+              <button type="button" class="example" aria-expanded="false" aria-controls="d-hpxml">
+                <b>Building records turned into usable features</b>
+                <span>Agile Electrification, UC San Diego, Aug&nbsp;2023&nbsp;–&nbsp;Sep&nbsp;2024</span>
+              </button>
+              <ul class="detail" id="d-hpxml">
+                <li><strong>Problem:</strong> Home energy records in the industry's HPXML format carried 7,697 raw variables.</li>
+                <li><strong>What I did:</strong> I helped build the preprocessing pipeline that converts them to numeric features, working in Python with Docker and MongoDB.</li>
+                <li><strong>What it resolved:</strong> It cut 7,697 variables to 295 informative features.</li>
+                <li><strong>Bigger project:</strong> Agile Electrification helps homeowners understand what electrifying their homes would mean for them.</li>
+                <li><strong>Requirement it meets:</strong> Understanding complex data, because I had to learn an unfamiliar industry standard before I could reduce it.</li>
+              </ul>
+            </td>
+          </tr>
+        </tbody>
+
+        <tbody>
+          <tr class="group"><th colspan="2" scope="rowgroup">Performance, reliability, and validation</th></tr>
+
+          <tr class="item">
+            <th scope="row">Performance optimization</th>
+            <td>
+              <button type="button" class="example" aria-expanded="false" aria-controls="d-perf">
+                <b>Energy estimates for 1M homes in about 7 seconds</b>
+                <span>Agile Electrification, UC San Diego, Aug&nbsp;2023&nbsp;–&nbsp;Sep&nbsp;2024</span>
+              </button>
+              <ul class="detail" id="d-perf">
+                <li><strong>Problem:</strong> The physics-based simulator handled fewer than 1,000 homes an hour, too slow for on-demand estimates.</li>
+                <li><strong>What I did:</strong> I helped build a machine learning emulator of it and benchmarked five models on data from 1M+ homes.</li>
+                <li><strong>What it resolved:</strong> The emulator estimates energy use for 1M homes in about 7 seconds.</li>
+                <li><strong>Bigger project:</strong> The team released the work with an industry whitepaper that I co-authored.</li>
+                <li><strong>Requirement it meets:</strong> Performance optimization, because the goal was to remove a speed bottleneck without losing accuracy.</li>
+              </ul>
+            </td>
+          </tr>
+
+          <tr class="item">
+            <th scope="row">Resilient, low-latency systems</th>
+            <td>
+              <button type="button" class="example" aria-expanded="false" aria-controls="d-lunar">
+                <b>Autonomous lunar communication network</b>
+                <span>NavXCom, NASA contractor, Apr&nbsp;2024&nbsp;–&nbsp;Jan&nbsp;2025</span>
+              </button>
+              <ul class="detail" id="d-lunar">
+                <li><strong>Problem:</strong> A lunar network has to route traffic without waiting for decisions from Earth.</li>
+                <li><strong>What I did:</strong> I developed its machine learning pipeline, reinforcement learning, and neural network architecture in Python, TensorFlow, and C++.</li>
+                <li><strong>What it resolved:</strong> The network makes routing decisions in real time without Earth-based control.</li>
+                <li><strong>Bigger project:</strong> We validated it in lunar regolith field tests with autonomous rovers at NASA Marshall Space Flight Center.</li>
+                <li><strong>Requirement it meets:</strong> Resilience and low latency, because the system had to keep deciding quickly with no one able to step in.</li>
+              </ul>
+            </td>
+          </tr>
+
+          <tr class="item">
+            <th scope="row">Proving a new system matches the old one</th>
+            <td>
+              <button type="button" class="example" aria-expanded="false" aria-controls="d-match">
+                <b>Emulator checked against the original engine</b>
+                <span>Agile Electrification, UC San Diego, Aug&nbsp;2023&nbsp;–&nbsp;Sep&nbsp;2024</span>
+              </button>
+              <ul class="detail" id="d-match">
+                <li><strong>Problem:</strong> A faster replacement is only useful if its answers agree with the system it stands in for.</li>
+                <li><strong>What I did:</strong> I ran model selection across five algorithms, using the physics engine's output as the reference.</li>
+                <li><strong>What it resolved:</strong> The final model tracked the engine closely, and we limited our claims where the input data had been estimated.</li>
+                <li><strong>Bigger project:</strong> It was the accuracy side of the same home energy emulator.</li>
+                <li><strong>Requirement it meets:</strong> Migration validation, because comparing new output with a trusted reference is the same basic check, here on a simulator.</li>
+              </ul>
+            </td>
+          </tr>
+
+          <tr class="item">
+            <th scope="row">Data validation and quality</th>
+            <td>
+              <button type="button" class="example" aria-expanded="false" aria-controls="d-audit">
+                <b>Pipeline audit that fixed 9 critical issues</b>
+                <span>UC San Diego Design Lab, Dec&nbsp;2025&nbsp;–&nbsp;Jun&nbsp;2026</span>
+              </button>
+              <ul class="detail" id="d-audit">
+                <li><strong>Problem:</strong> Healthcare providers rarely get concrete feedback on how they communicate, and any model of it needs data you can trust.</li>
+                <li><strong>What I did:</strong> I engineered 255 facial features from 108 clinical interactions and audited the full pipeline.</li>
+                <li><strong>What it resolved:</strong> The audit fixed 9 critical issues, including data leakage and label contamination.</li>
+                <li><strong>Bigger project:</strong> The work was part of UnBIASED, an NIH-funded project on patient and provider communication.</li>
+                <li><strong>Requirement it meets:</strong> Data quality, because I traced errors to their source instead of trusting a good score.</li>
+              </ul>
+            </td>
+          </tr>
+        </tbody>
+
+        <tbody>
+          <tr class="group"><th colspan="2" scope="rowgroup">Analysis, ownership, and communication</th></tr>
+
+          <tr class="item">
+            <th scope="row">What-if and impact analysis</th>
+            <td>
+              <button type="button" class="example" aria-expanded="false" aria-controls="d-whatif">
+                <b>Measuring what drives trust in self-driving cars</b>
+                <span>UC San Diego Design Lab, Mar&nbsp;2023&nbsp;–&nbsp;Sep&nbsp;2024</span>
+              </button>
+              <ul class="detail" id="d-whatif">
+                <li><strong>Problem:</strong> Low trust holds back autonomous vehicles, and it was unclear what drives it.</li>
+                <li><strong>What I did:</strong> I trained 7 models on 1,450+ survey responses, then retrained without the top risk and benefit factors.</li>
+                <li><strong>What it resolved:</strong> Balanced accuracy fell from 86% to 74%, which showed how much those factors matter.</li>
+                <li><strong>Bigger project:</strong> The study was published at CHI 2025, a leading conference on human-computer interaction.</li>
+                <li><strong>Requirement it meets:</strong> What-if analysis, because I removed one part of a system and measured what changed.</li>
+              </ul>
+            </td>
+          </tr>
+
+          <tr class="item">
+            <th scope="row">Ownership and accountability</th>
+            <td>
+              <button type="button" class="example" aria-expanded="false" aria-controls="d-own">
+                <b>Correcting an algorithm before a demo</b>
+                <span>Balto Energy, Aug&nbsp;2024&nbsp;–&nbsp;Jun&nbsp;2025</span>
+              </button>
+              <ul class="detail" id="d-own">
+                <li><strong>Problem:</strong> An interpolation algorithm I wrote matched the equations but gave the wrong curve for one type of solar panel.</li>
+                <li><strong>What I did:</strong> When our CEO spotted it before a demo, I escalated to delay the call, then patched and validated the algorithm.</li>
+                <li><strong>What it resolved:</strong> The demo ran on correct data, and I now bring in domain experts early.</li>
+                <li><strong>Bigger project:</strong> The algorithm filled gaps in the energy data behind Balto's solar modeling.</li>
+                <li><strong>Requirement it meets:</strong> Accountability, because I chose a delay over showing numbers I knew were wrong.</li>
+              </ul>
+            </td>
+          </tr>
+
+          <tr class="item">
+            <th scope="row">Technical leadership</th>
+            <td>
+              <button type="button" class="example" aria-expanded="false" aria-controls="d-lead">
+                <b>Leading the build of interpretable health models</b>
+                <span>UC San Diego Design Lab, Dec&nbsp;2025&nbsp;–&nbsp;present</span>
+              </button>
+              <ul class="detail" id="d-lead">
+                <li><strong>Problem:</strong> Phone-based depression screening gives clinicians a risk alert but not the symptom behind it.</li>
+                <li><strong>What I did:</strong> I led the technical execution, pairing 35K+ symptom surveys with phone data and building the models.</li>
+                <li><strong>What it resolved:</strong> The models matched a black-box baseline while showing which symptom drove each prediction.</li>
+                <li><strong>Bigger project:</strong> The paper, which I co-authored, is under review at IMWUT 2027.</li>
+                <li><strong>Requirement it meets:</strong> Technical leadership, because I owned the work from raw data to results.</li>
+              </ul>
+            </td>
+          </tr>
+
+          <tr class="item">
+            <th scope="row">Leading a team</th>
+            <td>
+              <button type="button" class="example" aria-expanded="false" aria-controls="d-team">
+                <b>Managing a 12-person mission concept team</b>
+                <span>NASA L'SPACE Mission Concept Academy, 2023</span>
+              </button>
+              <ul class="detail" id="d-team">
+                <li><strong>Problem:</strong> A mission concept has to meet strict schedule and customer constraints from start to finish.</li>
+                <li><strong>What I did:</strong> As student project manager, I led a team of 12 and managed its operations and deliverables.</li>
+                <li><strong>What it resolved:</strong> We took the concept through a full simulated mission lifecycle.</li>
+                <li><strong>Bigger project:</strong> L'SPACE is a NASA program that trains students in project management, risk, and systems engineering.</li>
+                <li><strong>Requirement it meets:</strong> Collaborative delivery, because I kept a remote team on schedule against fixed requirements.</li>
+              </ul>
+            </td>
+          </tr>
+
+          <tr class="item">
+            <th scope="row">Clear communication</th>
+            <td>
+              <button type="button" class="example" aria-expanded="false" aria-controls="d-comm">
+                <b>Explaining why people leave clinical studies</b>
+                <span>Scripps Research Translational Institute, Jun&nbsp;–&nbsp;Sep&nbsp;2022</span>
+              </button>
+              <ul class="detail" id="d-comm">
+                <li><strong>Problem:</strong> Researchers needed to know why people were dropping out of clinical studies.</li>
+                <li><strong>What I did:</strong> I built language processing and sentiment analysis pipelines over participants' written feedback.</li>
+                <li><strong>What it resolved:</strong> I found that some communities felt disconnected from the research and its opaque communication.</li>
+                <li><strong>Bigger project:</strong> The feedback came from All of Us, a research program of the National Institutes of Health.</li>
+                <li><strong>Requirement it meets:</strong> Communication, because I presented the findings in a technical report and at an internal symposium.</li>
+              </ul>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <footer><p>© 2026 Emi A. Lee</p></footer>
+  </main>
+
+  <script>
+    (() => {
+      "use strict";
+      const map = document.getElementById("map");
+      const rows = [...map.querySelectorAll(".item")];
+      const wide = window.matchMedia("(min-width: 900px)");
+      const EDGE = 16;   // px kept clear above and below the card
+      const DELAY = 70;  // ms, so crossing a row on the way to the card doesn't switch it
+      let open = null;
+      let timer = 0;
+
+      const button = (row) => row.querySelector(".example");
+      const detail = (row) => row.querySelector(".detail");
+
+      // Line the card up with its row, but keep all of it on screen.
+      function place(row) {
+        const card = detail(row);
+        if (!wide.matches) { card.style.top = ""; return; }
+        const box = map.getBoundingClientRect();
+        const h = card.offsetHeight;
+        let y = row.getBoundingClientRect().top;
+        y = Math.max(EDGE, Math.min(y, window.innerHeight - EDGE - h)) - box.top;
+        card.style.top = Math.max(0, Math.min(y, box.height - h)) + "px";
+      }
+
+      function hide() {
+        if (!open) return;
+        open.classList.remove("is-open");
+        button(open).setAttribute("aria-expanded", "false");
+        open = null;
+      }
+
+      function show(row) {
+        clearTimeout(timer);
+        if (open === row) return;
+        hide();
+        open = row;
+        row.classList.add("is-open");
+        button(row).setAttribute("aria-expanded", "true");
+        place(row);
+      }
+
+      rows.forEach((row) => {
+        row.addEventListener("mouseenter", () => {
+          if (!wide.matches) return;
+          clearTimeout(timer);
+          timer = setTimeout(show, DELAY, row);
+        });
+        row.addEventListener("mouseleave", () => clearTimeout(timer));
+        // The card belongs to its row, so entering it keeps that row open.
+        detail(row).addEventListener("mouseenter", () => clearTimeout(timer));
+        button(row).addEventListener("focus", () => { if (wide.matches) show(row); });
+        button(row).addEventListener("click", () => {
+          if (!wide.matches && open === row) hide(); else show(row);
+        });
+      });
+
+      // Wide layout always shows one card; narrow starts with everything closed.
+      function layout() { hide(); if (wide.matches) show(rows[0]); }
+      wide.addEventListener("change", layout);
+      window.addEventListener("resize", () => { if (open) place(open); });
+      document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !wide.matches) hide(); });
+      layout();
+    })();
+  </script>
+</body>
+</html>
