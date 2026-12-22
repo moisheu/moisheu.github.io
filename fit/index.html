@@ -59,6 +59,7 @@
     }
     .example b { display: block; font-size: 0.95rem; font-weight: 500; color: var(--accent); line-height: 1.4; }
     .example span { display: block; margin-top: 0.1rem; font-size: 0.84rem; color: var(--ink-2); }
+    .example time { white-space: nowrap; }
     .example:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; border-radius: 4px; }
     .item.is-open > * { background: var(--flash); }
 
@@ -152,7 +153,7 @@
             <td>
               <button type="button" class="example" aria-expanded="false" aria-controls="d-aws">
                 <b>Solar simulation pipelines on AWS</b>
-                <span>Balto Energy, Aug&nbsp;2024&nbsp;–&nbsp;Jun&nbsp;2025</span>
+                <span>Balto Energy, <time>Aug 2024 – Jun 2025</time></span>
               </button>
               <ul class="detail" id="d-aws">
                 <li><strong>Problem:</strong> Modeling solar at scale meant coordinating millions of scenario simulations.</li>
@@ -169,7 +170,7 @@
             <td>
               <button type="button" class="example" aria-expanded="false" aria-controls="d-snowflake">
                 <b>Snowflake infrastructure and Python ETL</b>
-                <span>Balto Energy, Aug&nbsp;2024&nbsp;–&nbsp;Jun&nbsp;2025</span>
+                <span>Balto Energy, <time>Aug 2024 – Jun 2025</time></span>
               </button>
               <ul class="detail" id="d-snowflake">
                 <li><strong>Problem:</strong> The weather and geospatial data behind the solar models came from separate outside APIs.</li>
@@ -186,7 +187,7 @@
             <td>
               <button type="button" class="example" aria-expanded="false" aria-controls="d-sql">
                 <b>One API for querying several databases</b>
-                <span>Fidelity Investments internship, Jun&nbsp;–&nbsp;Aug&nbsp;2024</span>
+                <span>Fidelity Investments internship, <time>Jun – Aug 2024</time></span>
               </button>
               <ul class="detail" id="d-sql">
                 <li><strong>Problem:</strong> Fraud investigation data was spread across separate database systems, including Snowflake and Denodo.</li>
@@ -203,7 +204,7 @@
             <td>
               <button type="button" class="example" aria-expanded="false" aria-controls="d-hpxml">
                 <b>Building records turned into usable features</b>
-                <span>Agile Electrification, UC San Diego, Aug&nbsp;2023&nbsp;–&nbsp;Sep&nbsp;2024</span>
+                <span>Agile Electrification, UC San Diego, <time>Aug 2023 – Sep 2024</time></span>
               </button>
               <ul class="detail" id="d-hpxml">
                 <li><strong>Problem:</strong> Home energy records in the industry's HPXML format carried 7,697 raw variables.</li>
@@ -224,7 +225,7 @@
             <td>
               <button type="button" class="example" aria-expanded="false" aria-controls="d-perf">
                 <b>Energy estimates for 1M homes in about 7 seconds</b>
-                <span>Agile Electrification, UC San Diego, Aug&nbsp;2023&nbsp;–&nbsp;Sep&nbsp;2024</span>
+                <span>Agile Electrification, UC San Diego, <time>Aug 2023 – Sep 2024</time></span>
               </button>
               <ul class="detail" id="d-perf">
                 <li><strong>Problem:</strong> The physics-based simulator handled fewer than 1,000 homes an hour, too slow for on-demand estimates.</li>
@@ -241,7 +242,7 @@
             <td>
               <button type="button" class="example" aria-expanded="false" aria-controls="d-lunar">
                 <b>Autonomous lunar communication network</b>
-                <span>NavXCom, NASA contractor, Apr&nbsp;2024&nbsp;–&nbsp;Jan&nbsp;2025</span>
+                <span>NavXCom, NASA contractor, <time>Apr 2024 – Jan 2025</time></span>
               </button>
               <ul class="detail" id="d-lunar">
                 <li><strong>Problem:</strong> A lunar network has to route traffic without waiting for decisions from Earth.</li>
@@ -258,7 +259,7 @@
             <td>
               <button type="button" class="example" aria-expanded="false" aria-controls="d-match">
                 <b>Emulator checked against the original engine</b>
-                <span>Agile Electrification, UC San Diego, Aug&nbsp;2023&nbsp;–&nbsp;Sep&nbsp;2024</span>
+                <span>Agile Electrification, UC San Diego, <time>Aug 2023 – Sep 2024</time></span>
               </button>
               <ul class="detail" id="d-match">
                 <li><strong>Problem:</strong> A faster replacement is only useful if its answers agree with the system it stands in for.</li>
@@ -275,7 +276,7 @@
             <td>
               <button type="button" class="example" aria-expanded="false" aria-controls="d-audit">
                 <b>Pipeline audit that fixed 9 critical issues</b>
-                <span>UC San Diego Design Lab, Dec&nbsp;2025&nbsp;–&nbsp;Jun&nbsp;2026</span>
+                <span>UC San Diego Design Lab, <time>Dec 2025 – Jun 2026</time></span>
               </button>
               <ul class="detail" id="d-audit">
                 <li><strong>Problem:</strong> Healthcare providers rarely get concrete feedback on how they communicate, and any model of it needs data you can trust.</li>
@@ -296,7 +297,7 @@
             <td>
               <button type="button" class="example" aria-expanded="false" aria-controls="d-whatif">
                 <b>Measuring what drives trust in self-driving cars</b>
-                <span>UC San Diego Design Lab, Mar&nbsp;2023&nbsp;–&nbsp;Sep&nbsp;2024</span>
+                <span>UC San Diego Design Lab, <time>Mar 2023 – Sep 2024</time></span>
               </button>
               <ul class="detail" id="d-whatif">
                 <li><strong>Problem:</strong> Low trust holds back autonomous vehicles, and it was unclear what drives it.</li>
@@ -313,7 +314,7 @@
             <td>
               <button type="button" class="example" aria-expanded="false" aria-controls="d-own">
                 <b>Correcting an algorithm before a demo</b>
-                <span>Balto Energy, Aug&nbsp;2024&nbsp;–&nbsp;Jun&nbsp;2025</span>
+                <span>Balto Energy, <time>Aug 2024 – Jun 2025</time></span>
               </button>
               <ul class="detail" id="d-own">
                 <li><strong>Problem:</strong> An interpolation algorithm I wrote matched the equations but gave the wrong curve for one type of solar panel.</li>
@@ -330,7 +331,7 @@
             <td>
               <button type="button" class="example" aria-expanded="false" aria-controls="d-lead">
                 <b>Leading the build of interpretable health models</b>
-                <span>UC San Diego Design Lab, Dec&nbsp;2025&nbsp;–&nbsp;present</span>
+                <span>UC San Diego Design Lab, <time>Dec 2025 – present</time></span>
               </button>
               <ul class="detail" id="d-lead">
                 <li><strong>Problem:</strong> Phone-based depression screening gives clinicians a risk alert but not the symptom behind it.</li>
@@ -364,7 +365,7 @@
             <td>
               <button type="button" class="example" aria-expanded="false" aria-controls="d-comm">
                 <b>Explaining why people leave clinical studies</b>
-                <span>Scripps Research Translational Institute, Jun&nbsp;–&nbsp;Sep&nbsp;2022</span>
+                <span>Scripps Research Translational Institute, <time>Jun – Sep 2022</time></span>
               </button>
               <ul class="detail" id="d-comm">
                 <li><strong>Problem:</strong> Researchers needed to know why people were dropping out of clinical studies.</li>
